@@ -6,30 +6,30 @@
 
 - npm: https://www.npmjs.com/package/astro-iconset
 - GitHub: https://github.com/sudeep2003/astro-iconset
-- Full docs (single file): https://astro-iconset.wingflows.com/llms-full.txt
+- Full docs (single file): https://astro-iconset.sudeep.nl/llms-full.txt
 
 ## Start
 
-- [Overview](https://astro-iconset.wingflows.com/): what the package does and its full surface area.
-- [Getting Started](https://astro-iconset.wingflows.com/getting-started/): install, register the integration, render your first icon, quick reference.
-- [Features](https://astro-iconset.wingflows.com/features/): every feature with examples, plus a comparison table vs astro-icon.
+- [Overview](https://astro-iconset.sudeep.nl/): what the package does and its full surface area.
+- [Getting Started](https://astro-iconset.sudeep.nl/getting-started/): install, register the integration, render your first icon, quick reference.
+- [Features](https://astro-iconset.sudeep.nl/features/): every feature with examples, plus a comparison table vs astro-icon.
 
 ## Guides
 
-- [Local & Iconify icons](https://astro-iconset.wingflows.com/guides/customization/): naming rules, `iconDir`, `iconDirs`, mixing local and Iconify sets.
-- [SVG imports (?icon)](https://astro-iconset.wingflows.com/guides/icon-imports/): import a single `.svg` with `?icon` and pass `icon={…}`.
-- [Components](https://astro-iconset.wingflows.com/guides/components/): `Icon` props, sprites, and `is:inline`.
-- [Framework islands](https://astro-iconset.wingflows.com/guides/frameworks/): `astro-iconset/react`, `/vue`, `/svelte`, `/preact`, `/solid`.
-- [CSS & styling](https://astro-iconset.wingflows.com/guides/styling/): `data-icon`, `currentColor`, Tailwind, accessibility.
-- [Deployment & SSR bundles](https://astro-iconset.wingflows.com/guides/deployment/): the `include` filter for server/hybrid output.
-- [Troubleshooting](https://astro-iconset.wingflows.com/guides/troubleshooting/): icon not found, wrong size/color, TypeScript `?icon` errors, SSR issues.
+- [Local & Iconify icons](https://astro-iconset.sudeep.nl/guides/customization/): naming rules, `iconDir`, `iconDirs`, mixing local and Iconify sets.
+- [SVG imports (?icon)](https://astro-iconset.sudeep.nl/guides/icon-imports/): import a single `.svg` with `?icon` and pass `icon={…}`.
+- [Components](https://astro-iconset.sudeep.nl/guides/components/): `Icon` props, sprites, and `is:inline`.
+- [Framework islands](https://astro-iconset.sudeep.nl/guides/frameworks/): `astro-iconset/react`, `/vue`, `/svelte`, `/preact`, `/solid`.
+- [CSS & styling](https://astro-iconset.sudeep.nl/guides/styling/): `data-icon`, `currentColor`, Tailwind, accessibility.
+- [Deployment & SSR bundles](https://astro-iconset.sudeep.nl/guides/deployment/): the `include` filter for server/hybrid output.
+- [Troubleshooting](https://astro-iconset.sudeep.nl/guides/troubleshooting/): icon not found, wrong size/color, TypeScript `?icon` errors, SSR issues.
 
 ## Reference
 
-- [Configuration](https://astro-iconset.wingflows.com/reference/configuration/): all integration options — `include`, `iconDir`, `iconDirs`, `svgoOptions`, `dataAttr` — with types and defaults.
+- [Configuration](https://astro-iconset.sudeep.nl/reference/configuration/): all integration options — `include`, `iconDir`, `iconDirs`, `svgoOptions`, `dataAttr` — with types and defaults.
 
 ## Project
 
-- [Migrate from astro-icon](https://astro-iconset.wingflows.com/guides/migrate-from-astro-icon/): step-by-step upgrade path.
-- [Version upgrade notes](https://astro-iconset.wingflows.com/guides/migration/): release-to-release changes.
+- [Migrate from astro-icon](https://astro-iconset.sudeep.nl/guides/migrate-from-astro-icon/): step-by-step upgrade path.
+- [Version upgrade notes](https://astro-iconset.sudeep.nl/guides/migration/): release-to-release changes.
 - [Changelog](https://github.com/sudeep2003/astro-iconset/blob/main/packages/astro-iconset/CHANGELOG.md)

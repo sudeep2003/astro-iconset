@@ -2,3 +2,10 @@ packages:
   - "packages/*"
   - "playground"
   - "site"
+
+allowBuilds:
+  esbuild: true
+  sharp: true
+
+publicHoistPattern:
+  - "@bruits/satteri-*"

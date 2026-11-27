@@ -2,7 +2,7 @@
 
 > Build-time SVG icon integration for Astro. Local `.svg` files, Iconify sets, `?icon` imports, automatic sprites, and SVGO optimization — with **no client-side icon runtime**. Framework adapters for React, Vue, Svelte, Preact, and Solid.
 >
-> Homepage: https://astro-iconset.wingflows.com/ · npm: https://www.npmjs.com/package/astro-iconset · GitHub: https://github.com/sudeep2003/astro-iconset
+> Homepage: https://astro-iconset.sudeep.nl/ · npm: https://www.npmjs.com/package/astro-iconset · GitHub: https://github.com/sudeep2003/astro-iconset
 
 ## Is this astro-icon? No — read this first
 
@@ -316,12 +316,12 @@ If you rename the attribute, update your CSS selectors to match (e.g. `[data-ast
 
 ## More guides (full text online)
 
-- Local & Iconify icons: https://astro-iconset.wingflows.com/guides/customization/
-- SVG imports (?icon): https://astro-iconset.wingflows.com/guides/icon-imports/
-- Components (props, sprites, is:inline): https://astro-iconset.wingflows.com/guides/components/
-- Framework islands: https://astro-iconset.wingflows.com/guides/frameworks/
-- CSS & styling: https://astro-iconset.wingflows.com/guides/styling/
-- Deployment & SSR bundles: https://astro-iconset.wingflows.com/guides/deployment/
-- Troubleshooting: https://astro-iconset.wingflows.com/guides/troubleshooting/
-- Migrate from astro-icon: https://astro-iconset.wingflows.com/guides/migrate-from-astro-icon/
+- Local & Iconify icons: https://astro-iconset.sudeep.nl/guides/customization/
+- SVG imports (?icon): https://astro-iconset.sudeep.nl/guides/icon-imports/
+- Components (props, sprites, is:inline): https://astro-iconset.sudeep.nl/guides/components/
+- Framework islands: https://astro-iconset.sudeep.nl/guides/frameworks/
+- CSS & styling: https://astro-iconset.sudeep.nl/guides/styling/
+- Deployment & SSR bundles: https://astro-iconset.sudeep.nl/guides/deployment/
+- Troubleshooting: https://astro-iconset.sudeep.nl/guides/troubleshooting/
+- Migrate from astro-icon: https://astro-iconset.sudeep.nl/guides/migrate-from-astro-icon/
 - Changelog: https://github.com/sudeep2003/astro-iconset/blob/main/packages/astro-iconset/CHANGELOG.md

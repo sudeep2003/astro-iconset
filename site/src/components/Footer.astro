@@ -1,0 +1,17 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+---
+
+<Default><slot /></Default>
+<p class="built-by">
+	Built by <a href="https://sudeep.nl">Sudeep</a>
+</p>
+
+<style>
+	.built-by {
+		margin-top: 1.5rem;
+		text-align: center;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+</style>
