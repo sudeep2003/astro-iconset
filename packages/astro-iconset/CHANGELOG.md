@@ -1,5 +1,15 @@
 # astro-iconset Changelog
 
+## 0.0.7
+
+### Patch
+
+- Accessibility: icons with no `title`, `desc`, `aria-label` or `aria-labelledby` now render with `aria-hidden="true"` in every component. An explicit `aria-hidden` you pass is kept as is.
+- Fix: `<Icon />` (Astro) now makes SVG-internal IDs unique, so several copies of an icon that uses gradients, masks or clip paths no longer clash on one page.
+- Fix: the Solid `Icon` no longer renders empty after hydration and now updates when its props change.
+- Fix: React, Preact and Solid icons use the automatic JSX runtime, removing the "JSX import source cannot be set" warning.
+- Vue: `ariaLabel` and `ariaLabelledby` are declared props, so changing them updates `aria-hidden`.
+
 ## 0.0.6
 
 ### Patch

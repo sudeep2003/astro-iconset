@@ -13,17 +13,26 @@ const props = defineProps<{
   height?: number | string;
   title?: string;
   desc?: string;
+  // Declared (not left in $attrs) so a change re-evaluates aria-hidden; $attrs isn't reactive.
+  ariaLabel?: string;
+  ariaLabelledby?: string;
 }>();
+
+const labels = computed(() => ({
+  "aria-label": props.ariaLabel,
+  "aria-labelledby": props.ariaLabelledby,
+}));
 
 const rendered = computed(() =>
   resolveIcon(
-    { name: props.name as string | undefined, icon: props.icon, size: props.size, width: props.width, height: props.height, title: props.title, desc: props.desc },
+    { name: props.name as string | undefined, icon: props.icon, size: props.size, width: props.width, height: props.height, title: props.title, desc: props.desc, userAttrs: labels.value },
     "vue"
   )
 );
 
 const svgAttrs = computed(() => ({
   ...rendered.value.attrs,
+  ...labels.value,
   ...(rendered.value.dataAttr
     ? {
         [rendered.value.dataAttr.name]:

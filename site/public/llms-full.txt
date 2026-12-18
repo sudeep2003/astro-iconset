@@ -55,6 +55,8 @@ export default defineConfig({
 });
 ```
 
+> **Integration import name:** if you ran `astro add astro-iconset`, the generated config imports the integration as `iconset` and calls `integrations: [iconset()]`. Astro derives that name by stripping the `astro-` prefix from the package name. It is only the local variable name — `iconset()` and `icon()` reference the same default export, so either works and both are correct.
+
 ### 3. Add icons
 
 Place `.svg` files under `src/icons/` (the default). Subfolders work — `src/icons/logos/astro.svg` is referenced as `logos/astro`.
@@ -92,9 +94,11 @@ import logo from "../assets/logo.svg?icon";
 <!-- Always inline (no sprite) -->
 <Icon name="close" is:inline />
 
-<!-- Accessible decorative icon -->
-<Icon name="mdi:menu" class="size-5" aria-hidden="true" />
+<!-- Decorative: aria-hidden="true" is added for you -->
+<Icon name="mdi:menu" class="size-5" />
 ```
+
+> **Accessibility:** an icon with no `title`, `desc`, `aria-label` or `aria-labelledby` gets `aria-hidden="true"` automatically (Astro and every framework component). Pass `aria-hidden` yourself to override it. Icon-only buttons and links still need a name: put `aria-label` on the control or a `title` on the icon.
 
 | Task | What to do |
 | --- | --- |
@@ -324,4 +328,4 @@ If you rename the attribute, update your CSS selectors to match (e.g. `[data-ast
 - Deployment & SSR bundles: https://astro-iconset.sudeep.nl/guides/deployment/
 - Troubleshooting: https://astro-iconset.sudeep.nl/guides/troubleshooting/
 - Migrate from astro-icon: https://astro-iconset.sudeep.nl/guides/migrate-from-astro-icon/
-- Changelog: https://github.com/sudeep2003/astro-iconset/blob/main/packages/astro-iconset/CHANGELOG.md
+- Changelog: https://astro-iconset.sudeep.nl/changelog/

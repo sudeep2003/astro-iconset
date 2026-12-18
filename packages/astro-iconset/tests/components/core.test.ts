@@ -152,3 +152,72 @@ describe("resolveIcon — title and desc", () => {
     expect(inner.indexOf("<title>")).toBeLessThan(inner.indexOf("<desc>"));
   });
 });
+
+// ─── internal SVG IDs ─────────────────────────────────────────────────────────
+
+const GRADIENT_ICON: AstroIconImport = {
+  body:
+    '<defs><linearGradient id="paint0"><stop offset="0" stop-color="#f00"/></linearGradient></defs>' +
+    '<path d="M0 0h24v24H0z" fill="url(#paint0)"/>',
+  width: 24,
+  height: 24,
+};
+
+function definedIds(html: string): string[] {
+  return [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]!);
+}
+
+describe("resolveIcon — internal SVG IDs", () => {
+  it.each([
+    ["name", { name: "test:gradient" }],
+    ["icon", { icon: GRADIENT_ICON }],
+  ])("gives each %s render its own internal IDs", (_, input) => {
+    const first = definedIds(resolveIcon(input, "react").inner);
+    const second = definedIds(resolveIcon(input, "react").inner);
+    expect(first).not.toContain("paint0");
+    expect(second).not.toContain("paint0");
+    for (const id of first) expect(second).not.toContain(id);
+  });
+
+  it("keeps fill references pointing at the renamed gradient", () => {
+    const { inner } = resolveIcon({ name: "test:gradient" }, "react");
+    const [id] = definedIds(inner);
+    expect(inner).toContain(`url(#${id})`);
+  });
+});
+
+// ─── aria-hidden on decorative icons ──────────────────────────────────────────
+
+describe("resolveIcon — aria-hidden", () => {
+  it.each([
+    ["a name icon", { name: "test:circle" }],
+    ["an imported icon", { icon: SIMPLE_ICON }],
+    ["an empty title", { icon: SIMPLE_ICON, title: "" }],
+    ["an empty aria-label", { icon: SIMPLE_ICON, userAttrs: { "aria-label": "" } }],
+  ])("hides %s with no accessible name", (_, input) => {
+    const { attrs } = resolveIcon(input, "react");
+    expect(attrs["aria-hidden"]).toBe("true");
+  });
+
+  it.each([
+    ["a title", { icon: SIMPLE_ICON, title: "Home" }],
+    ["a desc", { icon: SIMPLE_ICON, desc: "A house" }],
+    ["an aria-label", { icon: SIMPLE_ICON, userAttrs: { "aria-label": "Home" } }],
+    ["an aria-labelledby", { icon: SIMPLE_ICON, userAttrs: { "aria-labelledby": "lbl" } }],
+  ])("does not hide an icon with %s", (_, input) => {
+    const { attrs } = resolveIcon(input, "react");
+    expect(attrs).not.toHaveProperty("aria-hidden");
+  });
+
+  it.each([
+    ["false", "false"],
+    ["true", "true"],
+    ["boolean false", false],
+  ])("leaves aria-hidden to the caller when they set it to %s", (_, value) => {
+    const { attrs } = resolveIcon(
+      { icon: SIMPLE_ICON, userAttrs: { "aria-hidden": value } },
+      "react",
+    );
+    expect(attrs).not.toHaveProperty("aria-hidden");
+  });
+});

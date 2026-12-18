@@ -1,7 +1,7 @@
 {
   "name": "astro-iconset",
   "description": "SVG icon integration for Astro — local icons, Iconify sets, sprite deduplication, and zero browser runtime.",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "type": "module",
   "types": "./dist/index.d.ts",
   "exports": {

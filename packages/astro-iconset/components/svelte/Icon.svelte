@@ -12,7 +12,7 @@
   export let title: string | undefined = undefined;
   export let desc: string | undefined = undefined;
 
-  $: resolved = resolveIcon({ name: name as string | undefined, icon, size, width, height, title, desc }, "svelte");
+  $: resolved = resolveIcon({ name: name as string | undefined, icon, size, width, height, title, desc, userAttrs: $$restProps }, "svelte");
 
   $: dataAttrProps = resolved.dataAttr
     ? { [resolved.dataAttr.name]: resolved.dataAttr.value }

@@ -4,6 +4,8 @@
 
 **Important:** `astro-iconset` is a distinct, modern package — **not** the older `astro-icon`. It is a superset: everything `astro-icon` does, plus `?icon` SVG imports, framework adapters, named prefix directories (`iconDirs`), and an SSR `include` filter. Install with `npx astro add astro-iconset` and import the component from `astro-iconset/components`.
 
+**Integration import name:** `astro add astro-iconset` writes the integration import as `iconset` (`integrations: [iconset()]`) because Astro strips the `astro-` prefix from the package name. That is only the local variable name — `iconset()` and `icon()` refer to the same default export, so either works.
+
 - npm: https://www.npmjs.com/package/astro-iconset
 - GitHub: https://github.com/sudeep2003/astro-iconset
 - Full docs (single file): https://astro-iconset.sudeep.nl/llms-full.txt
@@ -32,4 +34,4 @@
 
 - [Migrate from astro-icon](https://astro-iconset.sudeep.nl/guides/migrate-from-astro-icon/): step-by-step upgrade path.
 - [Version upgrade notes](https://astro-iconset.sudeep.nl/guides/migration/): release-to-release changes.
-- [Changelog](https://github.com/sudeep2003/astro-iconset/blob/main/packages/astro-iconset/CHANGELOG.md)
+- [Changelog](https://astro-iconset.sudeep.nl/changelog/): release notes and version history (mirrors the package `CHANGELOG.md`).

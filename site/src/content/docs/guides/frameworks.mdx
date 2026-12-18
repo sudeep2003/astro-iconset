@@ -49,7 +49,7 @@ The **`astro-iconset/components`** `Icon` is an Astro component: it only works i
 | `title` | Accessible name (`<title>` inside the SVG) |
 | `desc` | Long description (`<desc>`) when needed |
 
-Additional attributes (`class`, `className`, `aria-*`, `id`, etc.) are forwarded to the root `<svg>` where the framework allows.
+Additional attributes (`class`, `className`, `aria-*`, `id`, etc.) are forwarded to the root `<svg>` where the framework allows. An icon with no `title`, `desc`, `aria-label` or `aria-labelledby` gets `aria-hidden="true"` automatically; pass `aria-hidden` yourself to override it.
 
 ### Multiple JSX frameworks in one project
 

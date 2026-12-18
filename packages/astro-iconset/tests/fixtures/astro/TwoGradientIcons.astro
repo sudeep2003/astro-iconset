@@ -1,0 +1,15 @@
+---
+import Icon from "../../../components/Icon.astro";
+
+// A second, different icon that also names its gradient "paint0" — the usual Figma export.
+const imported = {
+  body:
+    '<defs><linearGradient id="paint0"><stop offset="0" stop-color="#00f"/></linearGradient></defs>' +
+    '<circle cx="12" cy="12" r="10" fill="url(#paint0)"/>',
+  width: 24,
+  height: 24,
+};
+---
+
+<Icon name="test:gradient" />
+<Icon icon={imported} />

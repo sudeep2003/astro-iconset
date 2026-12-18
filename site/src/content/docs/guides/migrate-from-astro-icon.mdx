@@ -55,6 +55,10 @@ This guide walks through replacing **`astro-icon`** with **`astro-iconset`** in 
      });
    ```
 
+   :::note
+   If you register with `astro add astro-iconset`, the import is named `iconset` (`integrations: [iconset()]`) because Astro strips the `astro-` prefix from the package name. That's only the variable name — `iconset()` and `icon()` are the same integration, so either works.
+   :::
+
    If you had `astro-icon`-specific options (such as `include` for pack filtering), check the [configuration reference](/reference/configuration/) to confirm the equivalent option name in astro-iconset.
 
 3. ### Update component imports

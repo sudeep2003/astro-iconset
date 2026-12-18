@@ -104,6 +104,7 @@ export default defineConfig({
               link: '/guides/migrate-from-astro-icon/',
             },
             { label: 'Version upgrade notes', link: '/guides/migration/' },
+            { label: 'Changelog', link: '/changelog/' },
             { label: 'Credits', link: '/acknowledgements/' },
           ],
         },

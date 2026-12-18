@@ -1,9 +1,10 @@
 ---
 import type { IconifyIcon } from "@iconify/types";
-import { getIconData, iconToSVG } from "@iconify/utils";
+import { getIconData, iconToSVG, replaceIDs } from "@iconify/utils";
 import type { HTMLAttributes } from "astro/types";
 import { createHash } from "node:crypto";
 import { cache } from "./cache.js";
+import { shouldHideIcon } from "./shared/core.js";
 import type { IconifyIconBuildResult } from "@iconify/utils/lib/svg/build.js";
 import type { AstroIconCollectionMap } from "../typings/integration";
 
@@ -115,7 +116,7 @@ if (icon) {
     >),
     ...attrs,
   };
-  normalizedBody = renderData.body;
+  normalizedBody = replaceIDs(renderData.body);
   viewBox = normalizedProps.viewBox as string | undefined;
   if (includeSymbol) {
     delete normalizedProps.viewBox;
@@ -202,7 +203,7 @@ if (icon) {
     >),
     ...attrs,
   };
-  normalizedBody = renderData.body;
+  normalizedBody = replaceIDs(renderData.body);
   viewBox = normalizedProps.viewBox as string | undefined;
   if (includeSymbol) {
     delete normalizedProps.viewBox;
@@ -210,9 +211,12 @@ if (icon) {
 }
 
 const svgDataAttr = dataAttrName != null ? { [dataAttrName]: cacheKey } : {};
+const hiddenAttr = shouldHideIcon(title, desc, rest as Record<string, unknown>)
+  ? { "aria-hidden": "true" }
+  : {};
 ---
 
-<svg {...normalizedProps} {...svgDataAttr}>
+<svg {...normalizedProps} {...svgDataAttr} {...hiddenAttr}>
   {title && <title>{title}</title>}
   {desc && <desc>{desc}</desc>}
   {

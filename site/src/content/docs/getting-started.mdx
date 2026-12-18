@@ -77,6 +77,10 @@ export default defineConfig({
 });
 ```
 
+:::note
+`astro add astro-iconset` names the import `iconset` (`integrations: [iconset()]`) because Astro strips the `astro-` prefix from the package name. That's just the variable name — `iconset()` and `icon()` are the same integration, so either works.
+:::
+
 ## 3. Add icons
 
 Place **`.svg`** files under **`src/icons/`** (the default). You may use subfolders — for example `src/icons/logos/astro.svg` is referenced as `logos/astro`.
@@ -170,7 +174,7 @@ yarn add astro-iconset@latest
 </TabItem>
 </Tabs>
 
-See the [changelog](https://github.com/sudeep2003/astro-iconset/blob/main/packages/astro-iconset/CHANGELOG.md) for release notes.
+See the [changelog](/changelog/) for release notes.
 
 ## Troubleshooting
 

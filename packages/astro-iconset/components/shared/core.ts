@@ -17,6 +17,7 @@ export interface ResolveIconInput {
   height?: number | string;
   title?: string;
   desc?: string;
+  userAttrs?: Record<string, unknown>;
 }
 
 export interface ResolvedIcon {
@@ -32,8 +33,23 @@ function escapeHtml(s: string): string {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
+/** An icon with no accessible name is decorative and gets aria-hidden, unless the caller set it. */
+export function shouldHideIcon(
+  title: unknown,
+  desc: unknown,
+  userAttrs: Record<string, unknown> = {},
+): boolean {
+  return (
+    !title &&
+    !desc &&
+    !userAttrs["aria-label"] &&
+    !userAttrs["aria-labelledby"] &&
+    userAttrs["aria-hidden"] == null
+  );
+}
+
 export function resolveIcon(input: ResolveIconInput, framework: string): ResolvedIcon {
-  const { name, icon, size, width, height, title, desc } = input;
+  const { name, icon, size, width, height, title, desc, userAttrs } = input;
 
   if (icon != null && name != null) {
     throw new Error('[astro-iconset] Use either "name" or "icon", not both.');
@@ -78,6 +94,7 @@ export function resolveIcon(input: ResolveIconInput, framework: string): Resolve
 
   if (resolvedWidth != null) attrs.width = String(resolvedWidth);
   if (resolvedHeight != null) attrs.height = String(resolvedHeight);
+  if (shouldHideIcon(title, desc, userAttrs)) attrs["aria-hidden"] = "true";
 
   const inner =
     (title ? `<title>${escapeHtml(title)}</title>` : "") +

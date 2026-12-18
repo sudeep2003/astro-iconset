@@ -139,17 +139,25 @@ Preact uses **`className`** like React. Solid often uses **`class`**.
 
 ## Accessibility
 
-- Use **`title`** (and **`desc`** when needed) for meaningful icons, or expose the name on a parent control.
-- For **decorative** icons next to visible text, add **`aria-hidden="true"`** on the `Icon` so screen readers skip redundancy.
+- Use **`title`** (and **`desc`** when needed) for meaningful icons, or give the `Icon` an **`aria-label`** or **`aria-labelledby`**.
+- An icon with none of those is **decorative**: it gets **`aria-hidden="true"`** automatically, so screen readers skip it. This applies to the Astro component and every framework component.
+- Set **`aria-hidden`** yourself to override the default (for example `aria-hidden="false"`) — your value always wins.
+- An icon-only button or link still needs a name: put **`aria-label`** on the control, or a **`title`** on the icon.
 
 ```astro
 ---
 import { Icon } from "astro-iconset/components";
 ---
 
+<!-- Decorative: aria-hidden="true" is added for you -->
 <button type="button">
-  <Icon name="mdi:menu" class="size-5" aria-hidden="true" />
+  <Icon name="mdi:menu" class="size-5" />
   Menu
+</button>
+
+<!-- Icon-only: the button carries the name -->
+<button type="button" aria-label="Close">
+  <Icon name="mdi:close" class="size-5" />
 </button>
 ```
 

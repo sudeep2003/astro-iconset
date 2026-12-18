@@ -13,6 +13,12 @@ const collections: AstroIconCollectionMap = {
     height: 24,
     icons: {
       circle: { body: '<circle cx="12" cy="12" r="10" fill="currentColor"/>' },
+      // Multi-color icon with an internal ID, for dedup tests.
+      gradient: {
+        body:
+          '<defs><linearGradient id="paint0"><stop offset="0" stop-color="#f00"/></linearGradient></defs>' +
+          '<path d="M0 0h24v24H0z" fill="url(#paint0)"/>',
+      },
     },
     aliases: {
       "circle-alias": { parent: "circle" },

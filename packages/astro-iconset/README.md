@@ -63,6 +63,8 @@ export default defineConfig({
 });
 ```
 
+> **Note:** `astro add astro-iconset` names the import `iconset` (`integrations: [iconset()]`) because Astro strips the `astro-` prefix from the package name. It's only the variable name — `iconset()` and `icon()` are the same integration, so either works.
+
 **Peer dependency:** `astro` (see `package.json` for the supported range). Framework packages (`react`, `vue`, etc.) are optional and only needed if you use the matching `astro-iconset/*` entry.
 
 If something breaks, [open an issue](https://github.com/sudeep2003/astro-iconset/issues).
