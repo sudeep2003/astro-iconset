@@ -11,16 +11,16 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.4",
-    "@astrojs/starlight": "^0.42.6",
-    "@fontsource-variable/jetbrains-mono": "^5.3.0",
-    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
-    "@fontsource-variable/space-grotesk": "^5.3.0",
-    "@fontsource/ibm-plex-mono": "^5.3.0",
-    "astro": "^7.3.8",
-    "astro-iconset": "^0.0.6"
+    "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/starlight": "^0.43.3",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "astro": "^7.5.2",
+    "astro-iconset": "^0.0.7"
   },
   "devDependencies": {
-    "@iconify-json/lucide": "^1.2.142"
+    "@iconify-json/lucide": "^1.2.167"
   }
 }

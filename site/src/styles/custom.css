@@ -1,5 +1,5 @@
 /**
- * Astro Iconset docs — custom dark/light theme layered on Starlight.
+ * Astro Iconset docs — custom dark theme layered on Starlight.
  * https://starlight.astro.build/guides/css-and-tailwind/#custom-css-styles
  * Fonts: Space Grotesk (display/headings), IBM Plex Mono (code), system-ui (body).
  */
@@ -68,51 +68,6 @@
 	--sl-color-green: #3fb950;
 	--sl-color-green-high: #b7f0be;
 	--sl-color-green-low: color-mix(in srgb, #3fb950 10%, var(--sl-color-bg));
-}
-
-/* ---------------------------------------------------------------- *
- * Light theme
- * ---------------------------------------------------------------- */
-:root[data-theme='light'] {
-	--sl-color-white: #0d1220; /* headings */
-	--sl-color-gray-1: #1e2536;
-	--sl-color-gray-2: #353e55; /* body text */
-	--sl-color-gray-3: #4b5468; /* muted */
-	--sl-color-gray-4: #8a92a6; /* dim */
-	--sl-color-gray-5: #d7dcea;
-	--sl-color-gray-6: #ffffff;
-	--sl-color-gray-7: #f7f8fd;
-	--sl-color-black: #ffffff;
-
-	--sl-color-bg: #f7f8fd;
-	--sl-color-bg-nav: color-mix(in srgb, #ffffff 88%, transparent);
-	--sl-color-bg-sidebar: #ffffff;
-	--sl-color-bg-inline-code: rgba(20, 30, 70, 0.05);
-
-	--sl-color-hairline-light: rgba(20, 30, 70, 0.14);
-	--sl-color-hairline: rgba(20, 30, 70, 0.06);
-	--sl-color-hairline-shade: rgba(20, 30, 70, 0.04);
-
-	--sl-color-accent-low: #cdefd9;
-	--sl-color-accent: #0f9d6e;
-	--sl-color-accent-high: #0a5c40;
-	--sl-color-text-accent: #0a7f57;
-
-	--sl-color-blue: #0969da;
-	--sl-color-blue-high: #0a3a7a;
-	--sl-color-blue-low: color-mix(in srgb, #0969da 7%, #ffffff);
-	--sl-color-purple: #8250df;
-	--sl-color-purple-high: #4c1d95;
-	--sl-color-purple-low: color-mix(in srgb, #8250df 7%, #ffffff);
-	--sl-color-orange: #9a6700;
-	--sl-color-orange-high: #6b4700;
-	--sl-color-orange-low: color-mix(in srgb, #9a6700 8%, #ffffff);
-	--sl-color-red: #cf222e;
-	--sl-color-red-high: #7a0c14;
-	--sl-color-red-low: color-mix(in srgb, #cf222e 7%, #ffffff);
-	--sl-color-green: #1a7f37;
-	--sl-color-green-high: #0f5726;
-	--sl-color-green-low: color-mix(in srgb, #1a7f37 8%, #ffffff);
 }
 
 /* ---------------------------------------------------------------- *
@@ -285,9 +240,6 @@
 :root {
 	--code-bar: #11141d;
 }
-:root[data-theme='light'] {
-	--code-bar: #eceff7;
-}
 
 /* Cards (landing CardGrid) pick up the rounded surface */
 .card {
@@ -309,4 +261,14 @@
 }
 .sl-markdown-content > .landing:first-child {
 	margin-top: -1.5rem;
+}
+
+/* Keep GitHub/npm links in the header on small screens (Starlight hides them below md) */
+@media (max-width: 49.99rem) {
+	header .right-group {
+		display: flex;
+	}
+	header .title-wrapper {
+		margin-inline-end: auto;
+	}
 }

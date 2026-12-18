@@ -1,5 +1,8 @@
 allowBuilds:
   esbuild: true
 
+minimumReleaseAgeExclude:
+  - astro-iconset@0.0.7
+
 publicHoistPattern:
   - "@bruits/satteri-*"

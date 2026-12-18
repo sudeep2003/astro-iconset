@@ -34,5 +34,7 @@ export default defineConfig({
 
   vite: {
     plugins: [tailwindcss()],
+    // Workspace-linked astro-iconset resolves its own preact peer; force the playground's copy.
+    resolve: { dedupe: ["preact"] },
   },
 });

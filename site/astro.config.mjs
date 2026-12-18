@@ -52,16 +52,17 @@ export default defineConfig({
         Hero: './src/components/Hero.astro',
         SiteTitle: './src/components/SiteTitle.astro',
         Footer: './src/components/Footer.astro',
+        ThemeProvider: './src/components/ThemeProvider.astro',
+        ThemeSelect: './src/components/ThemeSelect.astro',
       },
       expressiveCode: {
-        themes: ['github-dark', 'github-light'],
+        themes: ['github-dark'],
         styleOverrides: {
           borderRadius: '0.85rem',
           codeFontFamily:
             "'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, monospace",
           codeFontSize: '0.8125rem',
-          codeBackground: ({ theme }) =>
-            theme.type === 'dark' ? '#0d1017' : '#f4f6fb',
+          codeBackground: '#0d1017',
         },
       },
       social: [
@@ -69,6 +70,11 @@ export default defineConfig({
           icon: 'github',
           label: 'GitHub',
           href: 'https://github.com/sudeep2003/astro-iconset',
+        },
+        {
+          icon: 'npm',
+          label: 'npm',
+          href: 'https://www.npmjs.com/package/astro-iconset',
         },
       ],
       sidebar: [
