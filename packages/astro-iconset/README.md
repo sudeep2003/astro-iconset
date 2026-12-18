@@ -4,6 +4,8 @@
 [![npm downloads](https://img.shields.io/npm/dm/astro-iconset)](https://www.npmjs.com/package/astro-iconset)
 [![license](https://img.shields.io/npm/l/astro-iconset)](./LICENSE)
 
+**[Documentation](https://astro-iconset.sudeep.nl)** · [GitHub](https://github.com/sudeep2003/astro-iconset) · [Changelog](https://astro-iconset.sudeep.nl/changelog/)
+
 An [Astro integration](https://docs.astro.build/en/guides/integrations-guide/) that adds an `Icon` component for inlining SVGs at build time. Local files and [Iconify](https://iconify.design) sets are optimized with [SVGO](https://github.com/svg/svgo), repeated icons on a page share a sprite when not inlined, and nothing extra ships to the browser as a runtime.
 
 **Features**
